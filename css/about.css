@@ -2159,6 +2159,10 @@ body.achievement-modal-open {
   box-shadow: inset 0 1px rgba(213, 243, 255, 0.035);
 }
 
+.achievement-detail-section[hidden] {
+  display: none;
+}
+
 .achievement-detail-heading {
   display: flex;
   align-items: center;

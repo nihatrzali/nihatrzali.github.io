@@ -20,6 +20,7 @@
   const modalTechnologies = modalBackdrop.querySelector("[data-modal-technologies]");
   const modalStatus = modalBackdrop.querySelector("[data-modal-status]");
   const modalMedia = modalBackdrop.querySelector("[data-modal-media]");
+  const modalMediaSection = modalBackdrop.querySelector("[data-modal-media-section]");
   const modalActions = modalBackdrop.querySelector("[data-modal-actions]");
   const playerLevel = progressionMap.querySelector("[data-player-level]");
   const totalXp = progressionMap.querySelector("[data-total-xp]");
@@ -700,7 +701,13 @@
     modalStatus.textContent = item.status;
     modalStatus.prepend(createStatusMark(item.status, "achievement-status-icon"));
 
-    renderMedia(item.media);
+    const showRelatedMedia = branch.key !== "projects" && branch.key !== "game-development";
+    modalMediaSection.hidden = !showRelatedMedia;
+    if (showRelatedMedia) {
+      renderMedia(item.media);
+    } else {
+      modalMedia.replaceChildren();
+    }
     renderActions(item);
     modalBackdrop.hidden = false;
     document.documentElement.classList.add("achievement-modal-open");
