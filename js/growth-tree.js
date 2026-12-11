@@ -1,0 +1,1 @@
+/* The Growth Tree interaction will be added on the About page in a later step. */

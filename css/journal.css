@@ -1,0 +1,44 @@
+.journal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.75fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.journal-row,
+.reader-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.journal-row {
+  padding: 1.25rem;
+}
+
+.journal-meta {
+  margin-bottom: 0.45rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.journal-row p,
+.reader-panel p {
+  margin-top: 0.45rem;
+  color: var(--muted);
+}
+
+.reader-panel {
+  min-height: 16rem;
+  padding: 1.4rem;
+}
+
+@media (max-width: 800px) {
+  .journal-layout {
+    grid-template-columns: 1fr;
+  }
+}

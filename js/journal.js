@@ -1,0 +1,1 @@
+/* Journal entry opening will be added when the Journal page is built. */

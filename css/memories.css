@@ -1,0 +1,52 @@
+.memory-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  grid-template-rows: 210px 210px;
+  gap: 1rem;
+}
+
+.memory-tile {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.memory-tile-feature {
+  grid-row: 1 / span 2;
+}
+
+.memory-photo {
+  height: 62%;
+  background: linear-gradient(160deg, var(--accent-soft), #f8fbfb 72%);
+}
+
+.memory-tile-feature .memory-photo {
+  height: 72%;
+}
+
+.memory-copy {
+  padding: 0.95rem 1.1rem 1.15rem;
+}
+
+.memory-copy p {
+  margin-top: 0.3rem;
+  color: var(--muted);
+}
+
+@media (max-width: 800px) {
+  .memory-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .memory-tile-feature {
+    grid-row: auto;
+  }
+
+  .memory-photo,
+  .memory-tile-feature .memory-photo {
+    height: 150px;
+  }
+}
