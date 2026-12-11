@@ -222,6 +222,7 @@
           title: "AI Product Development",
           description: "AI product development exploration.",
           status: "Locked",
+          modalDisabled: true,
           destination: { label: "Future Journal entry", href: "journal.html#ai-product-development" },
           point: { x: 870, y: 585 }
         },
@@ -230,6 +231,7 @@
           title: "AI Security",
           description: "AI security exploration.",
           status: "Locked",
+          modalDisabled: true,
           destination: { label: "Future Journal entry", href: "journal.html#ai-security" },
           point: { x: 960, y: 650 }
         }
@@ -434,6 +436,9 @@
       "aria-label": item.title + ", " + item.status,
       "aria-pressed": "false"
     });
+    if (item.modalDisabled) {
+      group.setAttribute("aria-disabled", "true");
+    }
     group.style.setProperty("--path-color", branch.color);
     group.appendChild(createSvgElement("path", {
       d: nodeShapePath(item.point, 58, 64, branch.nodeShape),
@@ -547,6 +552,9 @@
       button.setAttribute("data-achievement-id", item.id);
       button.setAttribute("aria-label", item.title + ", " + item.status);
       button.setAttribute("aria-pressed", "false");
+      if (item.modalDisabled) {
+        button.setAttribute("aria-disabled", "true");
+      }
 
       const orb = createElement("span", "mobile-node-emblem shape-" + branch.nodeShape);
       orb.appendChild(createCategoryIcon(branch, "mobile-node-icon"));
@@ -679,6 +687,10 @@
   }
 
   function openAchievement(item, branch, trigger) {
+    if (item.modalDisabled) {
+      return;
+    }
+
     window.clearTimeout(closeTimer);
     returnFocus = trigger;
 
