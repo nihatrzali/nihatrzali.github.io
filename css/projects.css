@@ -5,20 +5,103 @@
 }
 
 .project-card {
+  position: relative;
   display: flex;
+  min-height: 18rem;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.75rem;
-  min-height: 220px;
-  padding: 1.35rem;
+  gap: 0.9rem;
+  overflow: hidden;
+  padding: clamp(1.25rem, 3vw, 1.8rem);
+  transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
 }
 
-.project-card p {
+.project-card::before {
+  position: absolute;
+  top: 0;
+  right: 1.5rem;
+  left: 1.5rem;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  content: "";
+  opacity: 0.7;
+}
+
+.project-card-index {
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.project-card-meta {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.project-card-meta > span:first-child {
   color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.project-card h2 {
+  margin-top: 0.25rem;
+}
+
+.project-card > p {
+  color: var(--muted);
+}
+
+.project-card .status {
+  white-space: nowrap;
+}
+
+.project-card .status-progress {
+  border-color: rgba(10, 115, 136, 0.48);
+  background: transparent;
+  color: var(--accent-strong);
+}
+
+.project-card-action {
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: auto;
+  border-color: var(--line);
+}
+
+.project-card-action span {
+  font-size: 1.1em;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(10, 115, 136, 0.35);
+    box-shadow: 0 16px 34px rgba(18, 32, 51, 0.1);
+  }
 }
 
 @media (max-width: 720px) {
   .project-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .project-card-meta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    transition: none;
   }
 }

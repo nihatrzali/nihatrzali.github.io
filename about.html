@@ -48,13 +48,137 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="tree-title">
+    <section class="section" aria-labelledby="progression-title">
       <div class="container">
         <div class="section-heading">
-          <h2 id="tree-title">My Growth Tree</h2>
+          <h2 id="progression-title">Character Progression</h2>
+          <p>Explore the paths that make up my current learning journey.</p>
         </div>
-        <div class="tree-stage">
-          <img class="growth-tree-center" src="images/profile/n3.png" alt="Portrait of Nihat Rzali at the center of the Growth Tree">
+        <div class="progression-console" data-progression-map>
+          <div class="progression-hud" aria-label="Character progression stats">
+            <section class="player-panel" aria-label="Character level">
+              <span class="player-panel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 2.8 20 6v5.3c0 4.7-3.1 8-8 9.9-4.9-1.9-8-5.2-8-9.9V6l8-3.2Z"></path>
+                  <path d="m8.7 12.2 2.1 2.1 4.6-4.8"></path>
+                </svg>
+              </span>
+              <span class="player-panel-copy">
+                <span class="hud-eyebrow">Character</span>
+                <strong>Nihat Rzali</strong>
+              </span>
+              <span class="player-level" aria-label="Character level">
+                <span>LV</span>
+                <strong data-player-level>01</strong>
+              </span>
+            </section>
+            <section class="xp-panel" aria-label="Experience progress">
+              <div class="xp-panel-heading">
+                <span class="hud-eyebrow">Experience</span>
+                <strong><span data-total-xp>0</span><small> XP</small></strong>
+              </div>
+              <div class="xp-track" role="progressbar" aria-label="Experience to next level" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0" data-xp-progress>
+                <span data-xp-fill></span>
+              </div>
+              <p><span data-xp-next-level>0 / 500 XP to Level 2</span><span>100 XP / completed achievement</span></p>
+            </section>
+            <section class="completion-panel" aria-label="Achievement completion">
+              <span class="hud-eyebrow">Achievements</span>
+              <strong><span data-completed-count>0</span><small> / <span data-total-count>0</span></small></strong>
+              <span class="completion-caption">Completed</span>
+            </section>
+          </div>
+          <section class="map-panel" aria-label="Skill progression map">
+            <header class="map-panel-header">
+              <div>
+                <span class="hud-eyebrow">Progression map</span>
+                <h3>Skill Paths</h3>
+              </div>
+              <span class="map-path-count">05 <span>SKILL PATHS</span></span>
+            </header>
+            <div class="map-canvas">
+              <div class="map-visual">
+                <svg class="progression-map-svg" viewBox="0 0 1200 800" role="group" aria-label="Interactive RPG skill progression map">
+                  <g class="skill-routes" data-skill-routes aria-hidden="true"></g>
+                  <g class="character-hub" aria-hidden="true">
+                    <circle class="hub-orbit" cx="600" cy="390" r="91"></circle>
+                    <path class="hub-plate" d="M600 286 672 328 672 452 600 494 528 452 528 328Z"></path>
+                    <rect class="hub-frame" x="553" y="315" width="94" height="146" rx="18"></rect>
+                    <image class="hub-avatar" href="images/profile/n3.png" x="562" y="323" width="76" height="119" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Portrait of Nihat Rzali"></image>
+                    <path class="hub-frame-accent" d="M565 448h70"></path>
+                    <text class="hub-name" x="600" y="480" text-anchor="middle">NIHAT RZALI</text>
+                    <text class="hub-caption" x="600" y="502" text-anchor="middle">PLAYER NODE</text>
+                  </g>
+                  <g class="skill-nodes" data-skill-nodes></g>
+                </svg>
+              </div>
+              <div class="mobile-progression">
+                <div class="mobile-character-origin">
+                  <img src="images/profile/n3.png" alt="Portrait of Nihat Rzali">
+                  <span><strong>PLAYER NODE</strong><small>Five active skill paths</small></span>
+                </div>
+                <div class="mobile-skill-paths" data-mobile-skill-paths></div>
+              </div>
+            </div>
+            <ul class="map-legend" aria-label="Achievement status legend">
+              <li><span class="legend-mark is-completed" aria-hidden="true"></span>Completed</li>
+              <li><span class="legend-mark is-in-progress" aria-hidden="true"></span>In Progress</li>
+              <li><span class="legend-mark is-locked" aria-hidden="true"></span>Locked</li>
+            </ul>
+          </section>
+        </div>
+        <div class="achievement-modal-backdrop" data-achievement-modal hidden>
+          <section class="achievement-modal" role="dialog" aria-modal="true" aria-labelledby="achievement-modal-title" aria-describedby="achievement-modal-description" tabindex="-1">
+            <button class="achievement-modal-close" type="button" aria-label="Close achievement details" data-modal-close>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+              </svg>
+            </button>
+            <div class="achievement-modal-kicker">
+              <div class="achievement-modal-path">
+                <span class="achievement-modal-category-icon" data-modal-category-icon aria-hidden="true"></span>
+                <p class="achievement-modal-category" data-modal-category></p>
+              </div>
+              <span class="achievement-modal-record-label">Achievement record</span>
+            </div>
+            <div class="achievement-modal-heading">
+              <h3 id="achievement-modal-title" data-modal-title></h3>
+              <span class="achievement-status" data-modal-status></span>
+            </div>
+            <div class="achievement-modal-body">
+              <section class="achievement-detail-section" aria-labelledby="achievement-description-label">
+                <header class="achievement-detail-heading">
+                  <span>01</span>
+                  <h4 id="achievement-description-label">Description</h4>
+                </header>
+                <div class="achievement-detail-value" id="achievement-modal-description" data-modal-description></div>
+              </section>
+              <div class="achievement-detail-grid">
+                <section class="achievement-detail-section" aria-labelledby="achievement-contribution-label">
+                  <header class="achievement-detail-heading">
+                    <span>02</span>
+                    <h4 id="achievement-contribution-label">Personal Contribution</h4>
+                  </header>
+                  <div class="achievement-detail-value" data-modal-contribution></div>
+                </section>
+                <section class="achievement-detail-section" aria-labelledby="achievement-technologies-label">
+                  <header class="achievement-detail-heading">
+                    <span>03</span>
+                    <h4 id="achievement-technologies-label">Technologies</h4>
+                  </header>
+                  <div class="achievement-detail-value" data-modal-technologies></div>
+                </section>
+              </div>
+              <section class="achievement-detail-section" aria-labelledby="achievement-media-label">
+                <header class="achievement-detail-heading">
+                  <span>04</span>
+                  <h4 id="achievement-media-label">Related Media</h4>
+                </header>
+                <div class="achievement-modal-media" data-modal-media></div>
+              </section>
+            </div>
+            <div class="achievement-modal-actions" data-modal-actions></div>
+          </section>
         </div>
       </div>
     </section>
@@ -97,5 +221,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/growth-tree.js"></script>
 </body>
 </html>

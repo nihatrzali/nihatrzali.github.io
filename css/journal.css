@@ -1,7 +1,7 @@
 .journal-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.75fr);
-  gap: 1.15rem;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
   align-items: start;
 }
 
