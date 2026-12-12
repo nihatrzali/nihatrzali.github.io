@@ -1,4 +1,3 @@
-
 (function () {
   const progressionMap = document.querySelector("[data-progression-map]");
 
@@ -143,18 +142,6 @@
           contribution: "Contributed to the development of the game as part of the Gamepons Compass team, focusing on gameplay improvements and Unity implementation.",
           technologies: ["Unity", "C#", "Game Development"],
           status: "In Progress",
-          media: {
-            coverImage: null,
-            screenshots: [],
-            videoUrl: null,
-            webglUrl: null,
-            placeholders: [
-              { label: "Game cover" },
-              { label: "Gameplay screenshots" },
-              { label: "Gameplay video" },
-              { label: "Unity WebGL demo" }
-            ]
-          },
           destination: { label: "View Project Details", href: "lovers-dimension.html" },
           point: { x: 815, y: 250 }
         }
