@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Journey — Nihat Rzali</title>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.jr{max-width:1280px;margin:auto;padding:24px 16px}
+.jr h1{margin:0}
+.jr .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.jr canvas{width:100%;display:block;image-rendering:pixelated;border-radius:14px;box-shadow:0 14px 36px #0004}
+.jr button{user-select:none;touch-action:none;cursor:pointer}
+.jr #card{padding:14px 18px;min-height:56px;border:1px solid;border-left-width:6px;border-radius:10px}
+.jr [hidden],.jr[hidden]{display:none!important}
+.jr #game:fullscreen{background:#0a0a19;color:#fff;padding:12px;overflow:auto}
+.jr #game:fullscreen canvas{width:min(100%,calc((100vh - 190px)*16/9));margin:auto}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">NR</span><span class="brand-name">Nihat Rzali</span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle><span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span></button>
+<nav id="site-nav" class="site-nav" data-nav aria-label="Primary"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="memories.html">Memories</a></li><li><a href="journal.html">Journal</a></li><li><a href="journey.html" aria-current="page">Journey</a></li></ul></nav>
+</div></header>
+<main class="jr" id="main">
+  <div class="row"><h1>My Journey</h1><button type="button" class="button" id="skip">Skip to timeline</button></div>
+  <section id="game">
+    <div class="row"><strong id="title"></strong><span id="count"></span></div>
+    <canvas id="c" width="320" height="180" aria-label="Story game"></canvas>
+    <div class="row">
+      <div><button type="button" class="button" id="left" aria-label="Move left">◀</button> <button type="button" class="button" id="right" aria-label="Move right">▶</button></div>
+      <button type="button" class="button" id="use">Interact (E)</button> <button type="button" class="button" id="full">Fullscreen</button>
+    </div>
+    <div id="card" aria-live="polite"></div>
+  </section>
+  <section id="list" hidden></section>
+</main>
+<script src="js/main.js"></script>
+<script>
+// Edit your story here. icon: pc, video, pad, school, award, team, book, star
+const chapters=[
+ {name:"Early Times (up to 13)",sky:"#f7c59f",floor:"#9c6644",h:18,shirt:"#e63946",items:[
+  ["pc","2012: I met my first computer."],
+  ["video","2015: I started creating social media content."],
+  ["pad","2020: I discovered game development."]]},
+ {name:"Lyceum (up to 15)",sky:"#bde0fe",floor:"#6c757d",h:22,shirt:"#3550c8",items:[
+  ["pad","My first 2D platformer, made in Godot by a team of two."],
+  ["school","I presented the game at my lyceum."],
+  ["award","I graduated with an honors diploma (red attestat)."]]},
+ {name:"Course (17)",sky:"#3c3563",floor:"#5a4632",h:26,shirt:"#2a9d8f",items:[
+  ["pc","I switched to Unity."],
+  ["pad","I took part in Turkic Game Jam 2025."],
+  ["award","I got into ADA University with a 660+ entrance score."]]},
+ {name:"University (ongoing)",sky:"#90d5c8",floor:"#4f772d",h:28,shirt:"#1c2240",items:[
+  ["book","I improved my English."],
+  ["star","I grew more confident."],
+  ["team","We formed the Studio 21 team."],
+  ["pad","We took part in GameJamPlus 2026."],
+  ["pc","Lovers Dimension is still in development."]]}
+];
+const $=id=>document.getElementById(id), x2=$("c").getContext("2d");
+let ch=0,px=14,dir=0,face=1,found=new Set(),done=false,t=0,last=0;
+const r=(x,y,w,h,c)=>{x2.fillStyle=c;x2.fillRect(Math.round(x),Math.round(y),w,h)};
+const pos=i=>55+i*(210/chapters[ch].items.length)+10;
+function icon(k,x,y){
+ const d="#1c2240";
+ if(k=="pc"){r(x,y,20,14,d);r(x+2,y+2,16,10,"#8ecae6");r(x+8,y+14,4,4,d);r(x+4,y+18,12,2,d)}
+ else if(k=="video"){r(x,y+6,15,12,d);r(x+15,y+9,6,6,d);r(x+3,y+9,4,4,"#e63946")}
+ else if(k=="pad"){r(x,y+7,22,11,d);r(x+4,y+11,6,2,"#fff");r(x+6,y+9,2,6,"#fff");r(x+15,y+10,3,3,"#ffd166")}
+ else if(k=="school"){r(x,y+6,22,14,"#e9c46a");r(x+3,y+2,16,4,"#bc4749");r(x+9,y+12,4,8,d)}
+ else if(k=="award"){r(x+4,y,14,11,"#ffd166");r(x+9,y+11,4,6,"#ffd166");r(x+5,y+17,12,3,d)}
+ else if(k=="team"){for(let i=0;i<3;i++){r(x+i*8,y+5,6,6,"#f1c7a5");r(x+i*8,y+11,6,9,["#e63946","#3550c8","#ffd166"][i])}}
+ else if(k=="book"){r(x,y+5,11,15,"#bc4749");r(x+11,y+5,11,15,"#3550c8");r(x+2,y+8,7,2,"#fff");r(x+13,y+8,7,2,"#fff")}
+ else{r(x+8,y+2,6,18,"#ffd166");r(x+2,y+8,18,6,"#ffd166")}
+}
+function disc(x,y,n,c){x2.fillStyle=c;x2.beginPath();x2.arc(x,y,n,0,7);x2.fill()}
+let fade=1,sparks=[];
+function draw(){
+ const c=chapters[ch],night=ch==2;
+ const g=x2.createLinearGradient(0,0,0,140);
+ g.addColorStop(0,["#7b5ea7","#5fa8e8","#141432","#4aa3c7"][ch]);g.addColorStop(1,c.sky);
+ r(0,0,320,140,g);
+ if(night){for(let i=0;i<40;i++)r((i*67)%320,(i*29)%90,1,1,Math.sin(t*2+i)>0?"#fff":"#889");disc(268,30,12,"#fdf0d5");disc(273,26,11,"#1d1b40")}
+ else{disc(268,30,20,"#fff3");disc(268,30,13,"#ffe08a");
+  for(let i=0;i<3;i++){const x=(i*130+t*6)%390-40,y=18+i*13;r(x,y,34,7,"#fffb");r(x+7,y-5,18,5,"#fffb")}}
+ for(let i=0;i<6;i++)disc(i*70-px*.08,150,45+(i%2)*14,night?"#27244a":"#0002");
+ if(ch==0){r(24,62,86,78,"#f4e1c1");for(let i=0;i<9;i++)r(18+i*5,62-i*4,98-i*10,4,"#a4473b");r(38,80,22,22,"#8ecae6");r(48,80,2,22,"#fff");r(76,108,18,32,"#7f5539")}
+ if(ch==1){r(20,48,130,92,"#e9d8a6");r(16,42,138,8,"#9b2226");for(let i=0;i<5;i++)for(let j=0;j<2;j++)r(30+i*24,60+j*28,14,18,"#457b9d")}
+ if(night){r(30,70,90,70,"#3a3360");r(48,84,30,24,"#ffd166");r(62,84,2,24,"#3a3360");disc(63,96,28,"#ffd16622")}
+ if(ch==3){r(150,62,130,78,"#e5e5e5");r(144,54,142,9,"#7a2e3a");for(let i=0;i<6;i++){r(160+i*20,72,8,68,"#a8b0c0");r(171+i*20,80,6,12,"#457b9d")}}
+ r(0,140,320,40,c.floor);r(0,140,320,3,"#fff4");
+ for(let i=0;i<40;i++)r((i*53)%320,147+(i*17)%30,4,2,"#0003");
+ const tree=(x,s)=>{r(x-2,140-s,4,s,"#6b4226");disc(x,136-s,s*.55,night?"#1f4d45":"#3f7d3a");disc(x-4,132-s,s*.3,night?"#2a6157":"#64a84f")};
+ if(ch==0){tree(150,30);tree(255,22)}
+ if(ch==1){tree(175,26);tree(270,32)}
+ if(ch==2){tree(160,24);r(200,90,3,50,"#111");disc(201,90,16,"#ffd16622");disc(201,90,4,"#ffd166")}
+ if(ch==3){tree(20,28);tree(55,20);tree(125,34)}
+ for(let i=0;i<22;i++){const x=(i*47+9)%318;r(x,137,1,3,"#2d5a27");if(ch%3==0)r(x-1,136,3,2,["#fff","#ffd166","#ff6b81"][i%3])}
+ for(let i=0;i<14;i++){const x=(i*83+t*(night?4:9))%320,y=60+(i*37)%70+Math.sin(t*2+i)*4;r(x,y,night?2:1,night?2:1,night?"#fff3a0":"#fff9")}
+ c.items.forEach((it,i)=>{
+  const x=pos(i),got=found.has(i),y=got?120:116+Math.sin(t*3+i)*3;
+  r(x+2,139,18,3,"#0004");
+  if(!got){disc(x+11,y+10,17+Math.sin(t*4+i)*2,"#fff3");r(x+9,y-14,4,6,"#fff");r(x+9,y-6,4,3,"#fff")}
+  icon(it[0],x,y);
+  if(got){r(x+8,108,3,3,"#fff");r(x+10,110,3,3,"#fff");r(x+12,106,3,5,"#fff")}
+ });
+ const open=found.size==c.items.length;
+ if(ch<3){if(open)disc(303,120,30,"#ffd16655");r(291,98,24,42,"#1c2240");r(294,101,18,39,open?"#ffe8a3":"#6b4226");if(!open)r(307,120,3,3,"#ffd166")}
+ const h=c.h,y=140-h-(dir?Math.floor(t*8)%2:0),step=dir?Math.floor(t*8)%2*3:0;
+ r(px,139,13,3,"#0005");
+ r(px+2,140-7,3,7-step,"#222");r(px+7,140-7,3,4+step,"#222");
+ r(px,y+7,12,h-12,"#14142a");r(px+1,y+8,10,h-14,c.shirt);r(px+(face>0?3:7),y+9,2,8,"#f1c7a5");
+ r(px+1,y-1,10,10,"#14142a");r(px+2,y,8,8,"#f1c7a5");r(px+2,y,8,3,"#2b1d14");r(px+(face>0?1:9),y+2,2,4,"#2b1d14");r(px+(face>0?7:3),y+4,2,2,"#14142a");
+ sparks=sparks.filter(p=>p.l>0);
+ for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.l--;r(p.x,p.y,2,2,"#ffe08a")}
+ const v=x2.createRadialGradient(160,90,90,160,90,200);v.addColorStop(0,"#0000");v.addColorStop(1,"#0006");r(0,0,320,180,v);
+ for(let i=0;i<chapters.length;i++)r(8+i*14,8,10,4,i<=ch?"#ffd166":"#fff6");
+ if(fade>0){r(0,0,320,180,`rgba(10,10,25,${fade})`);fade-=.03}
+}
+function hud(msg){
+ const c=chapters[ch];
+ $("title").textContent=c.name;
+ $("count").textContent=`Memories: ${found.size}/${c.items.length}`;
+ $("card").textContent=msg;
+}
+function use(){
+ const c=chapters[ch];
+ if(done){ch=0;fade=1;px=14;found.clear();done=false;return hud("Walk to a memory and press E.")}
+ const i=c.items.findIndex((_,i)=>Math.abs(pos(i)+11-(px+6))<16);
+ if(i>=0){
+  if(!found.has(i))for(let k=0;k<18;k++)sparks.push({x:pos(i)+11,y:125,vx:Math.cos(k)*1.2,vy:Math.sin(k)*1.2-1,l:35});
+  found.add(i);
+  let m=c.items[i][1];
+  if(found.size==c.items.length){
+   if(ch<3)m+=" The door is open!";
+   else{done=true;m+=" To be continued... (press E to replay)"}
+  }
+  return hud(m);
+ }
+ if(ch<3&&px>280){
+  if(found.size<c.items.length)return hud("Find every memory to open the door.");
+  ch++;fade=1;px=14;found.clear();return hud("A new chapter begins.");
+ }
+ hud("Nothing here. Move closer to a memory.");
+}
+function loop(now){
+ const dt=Math.min((now-last)/1000,.05);last=now;t+=dt;
+ if(dir){face=dir;px=Math.max(4,Math.min(304,px+dir*85*dt))}
+ draw();requestAnimationFrame(loop);
+}
+const keys={ArrowLeft:-1,KeyA:-1,ArrowRight:1,KeyD:1};
+addEventListener("keydown",e=>{
+ if($("game").hidden)return;
+ if(keys[e.code]){dir=keys[e.code];e.preventDefault()}
+ if(e.code=="KeyE"&&!e.repeat)use();
+});
+addEventListener("keyup",e=>{if(keys[e.code]==dir)dir=0});
+addEventListener("blur",()=>dir=0);
+for(const [id,d] of [["left",-1],["right",1]]){
+ $(id).onpointerdown=()=>dir=d;
+ $(id).onpointerup=$(id).onpointerleave=$(id).onpointercancel=()=>dir=0;
+}
+$("use").onclick=use;
+if(!$("game").requestFullscreen)$("full").hidden=true;
+$("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():$("game").requestFullscreen();
+$("list").innerHTML=chapters.map(c=>`<h2>${c.name}</h2><ul>${c.items.map(i=>`<li>${i[1]}</li>`).join("")}</ul>`).join("");
+$("skip").onclick=()=>{
+ const show=$("list").hidden;dir=0;
+ $("list").hidden=!show;$("game").hidden=show;
+ $("skip").textContent=show?"Back to game":"Skip to timeline";
+};
+hud("Move with A/D or the arrows. Press E next to a memory.");
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
