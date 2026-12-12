@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,87 +6,188 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Memories and university experiences of Nihat Rzali.">
   <title>Memories — Nihat Rzali</title>
-  <script>document.documentElement.classList.add("js");</script>
+
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
+
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/memories.css">
 </head>
+
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- Navigation -->
   <header class="site-header">
     <div class="container header-inner">
+
       <a class="brand" href="index.html">
         <span class="brand-mark" aria-hidden="true">NR</span>
         <span class="brand-name">Nihat Rzali</span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        data-nav-toggle
+      >
         <span class="nav-toggle-bars" aria-hidden="true"></span>
         <span class="nav-toggle-label">Menu</span>
       </button>
+
       <nav id="site-nav" class="site-nav" data-nav aria-label="Primary">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="projects.html">Projects</a></li>
-          <li><a href="memories.html" aria-current="page">Memories</a></li>
+          <li>
+            <a href="memories.html" aria-current="page">Memories</a>
+          </li>
           <li><a href="journal.html">Journal</a></li>
           <li><a href="journey.html">Journey</a></li>
         </ul>
       </nav>
+
     </div>
   </header>
 
+  <!-- Main Content -->
   <main id="main">
+
+    <!-- Page Introduction -->
     <header class="page-intro">
       <div class="container">
+
         <p class="eyebrow">Memories</p>
+
         <h1>Experiences worth keeping</h1>
-        <p class="lede">A gallery for university life, events, and milestones. These tiles are layout samples until real photos, titles, and dates are added.</p>
+
+        <p class="lede">
+          A collection of events, experiences, and moments that
+          have contributed to my personal and professional growth.
+        </p>
+
       </div>
     </header>
 
-    <section class="section" aria-label="Memory gallery layout">
+    <!-- Memory Gallery -->
+    <section class="section" aria-label="Memory gallery">
       <div class="container">
+
         <div class="memory-grid">
+
+          <!-- GameJamPlus 2026 -->
           <article class="memory-tile memory-tile-feature">
-            <div class="memory-photo" aria-hidden="true"></div>
-            <div class="memory-copy">
-              <h2>Memory title</h2>
-              <p>Photo, date, category, and description to be added.</p>
+
+            <div class="memory-photo">
+              <img
+                src="images/memories/gamejamplus2026.jpeg"
+                alt="GameJamPlus 2026 event"
+                loading="lazy"
+              >
+
+              <div class="memory-photo-label">
+                <h2>GameJamPlus 2026</h2>
+              </div>
             </div>
+
+            <div class="memory-copy">
+              <p>
+                An important starting point for Lovers' Dimension.
+                During GameJamPlus 2026, we began exploring ideas
+                and developing the initial concept of our game.
+                It was an opportunity to turn creative thoughts
+                into something more concrete while experiencing
+                the collaborative side of game development.
+              </p>
+            </div>
+
           </article>
+
+          <!-- ADA Bahar Youth Festival 2026 -->
           <article class="memory-tile">
-            <div class="memory-photo" aria-hidden="true"></div>
-            <div class="memory-copy">
-              <h2>Memory title</h2>
-              <p>Waiting for a real memory.</p>
+
+            <div class="memory-photo">
+              <img
+                src="images/memories/adabaharfestival2026.jpeg"
+                alt="ADA Bahar Youth Festival 2026"
+                loading="lazy"
+              >
+
+              <div class="memory-photo-label">
+                <h2>ADA Bahar Youth Festival 2026</h2>
+              </div>
             </div>
+
+            <div class="memory-copy">
+              <p>
+                I had the opportunity to volunteer as a watchman
+                during the festival. Being part of the event team
+                allowed me to experience the organizational side
+                of a large university event and understand the
+                importance of responsibility and teamwork.
+              </p>
+            </div>
+
           </article>
+
+          <!-- Turkic Game Jam 2025 -->
           <article class="memory-tile">
-            <div class="memory-photo" aria-hidden="true"></div>
-            <div class="memory-copy">
-              <h2>Memory title</h2>
-              <p>Waiting for a real memory.</p>
+
+            <div class="memory-photo">
+              <img
+                src="images/memories/turkicgamejam2025.jpeg"
+                alt="Turkic Game Jam 2025"
+                loading="lazy"
+              >
+
+              <div class="memory-photo-label">
+                <h2>Turkic Game Jam 2025</h2>
+              </div>
             </div>
+
+            <div class="memory-copy">
+              <p>
+                An opportunity to explore the game development
+                industry and learn more about how game projects
+                are created. I joined with curiosity about
+                game development and wanted to gain a better
+                understanding of the field and its community.
+              </p>
+            </div>
+
           </article>
+
         </div>
       </div>
     </section>
+
   </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
+
     <div class="container footer-grid">
+
       <div>
         <p class="footer-name">Nihat Rzali</p>
+
         <p class="footer-statement">
-          First-year Computer Engineering student at ADA University, interested in software, AI, and game development.
+          First-year Computer Engineering student at ADA University,
+          interested in software, AI, and game development.
         </p>
       </div>
 
       <div>
+
         <p class="footer-label">Connect</p>
 
         <ul class="social-list">
+
+          <!-- GitHub -->
           <li>
             <a
               class="social-link"
@@ -101,6 +203,7 @@
             </a>
           </li>
 
+          <!-- LinkedIn -->
           <li>
             <a
               class="social-link"
@@ -116,6 +219,7 @@
             </a>
           </li>
 
+          <!-- Email -->
           <li>
             <a
               class="social-link"
@@ -129,17 +233,24 @@
               <span>Email</span>
             </a>
           </li>
+
         </ul>
 
-        <p class="footer-note">Feel free to connect with me.</p>
+        <p class="footer-note">
+          Feel free to connect with me.
+        </p>
+
       </div>
+
     </div>
 
     <div class="container">
       <p class="copyright">© 2026 Nihat Rzali</p>
     </div>
+
   </footer>
 
   <script src="js/main.js"></script>
+
 </body>
 </html>
