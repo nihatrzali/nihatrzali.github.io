@@ -8,6 +8,47 @@
   <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/project-detail.css">
+  <style>
+    .game-frame {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 12px;
+      background: #000;
+    }
+    .game-fullscreen {
+      margin-top: 12px;
+      padding: 10px 18px;
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: 1px solid currentColor;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .game-cover {
+      display: block;
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      margin: 0 auto 24px;
+      border-radius: 12px;
+    }
+    .game-shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .game-shots img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -42,12 +83,37 @@
           <a class="project-back-link" href="projects.html"><span aria-hidden="true">←</span> All projects</a>
           <p class="project-kicker">Project archive / 04</p>
           <h1>Lovers' Dimension</h1>
-          <p class="project-hero-intro">Project introduction will be added when details are provided.</p>
+          <p class="project-hero-intro">A 2D co-op puzzle-platformer by Studio 21.</p>
           <div class="project-meta">
             <span class="project-category">Game development</span>
             <span class="project-status project-status-in-progress">In progress</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="project-showcase-section" aria-labelledby="lovers-play-title">
+      <div class="container">
+        <div class="project-section-heading">
+          <div>
+            <p class="eyebrow">Demo</p>
+            <h2 id="lovers-play-title">Play the game</h2>
+          </div>
+          <p>Click inside the game to start. Best on desktop.</p>
+        </div>
+
+        <iframe
+          id="lovers-frame"
+          class="game-frame"
+          src="lovers-game/index.html"
+          title="Lovers' Dimension WebGL game"
+          allow="autoplay; fullscreen; gamepad"
+          allowfullscreen></iframe>
+
+        <button type="button" class="game-fullscreen"
+          onclick="document.getElementById('lovers-frame').requestFullscreen()">
+          Fullscreen
+        </button>
       </div>
     </section>
 
@@ -58,30 +124,33 @@
             <p class="eyebrow">Media</p>
             <h2 id="lovers-media-title">Project media</h2>
           </div>
-          <p>Slots are ready for project assets.</p>
+          <p>Cover, screenshots and gameplay video.</p>
         </div>
-        <div class="project-media-grid" aria-label="Lovers' Dimension media placeholders">
-          <div class="project-media-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5h16v13H4zM7 15l3-3 2.2 2.2 2.1-2.1 3.7 3.9M8.5 9.5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            <h3>Game cover</h3>
-            <p>Asset placeholder</p>
-          </div>
-          <div class="project-media-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5h16v13H4zM7 15l3-3 2.2 2.2 2.1-2.1 3.7 3.9M8.5 9.5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            <h3>Gameplay screenshots</h3>
-            <p>Asset placeholder</p>
-          </div>
-          <div class="project-media-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13L19 12 8 5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            <h3>Gameplay video</h3>
-            <p>Asset placeholder</p>
-          </div>
-          <div class="project-media-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4.5h16v15H4zM8 8.5h8M8 12h8M8 15.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            <h3>Unity WebGL demo</h3>
-            <p>Asset placeholder</p>
-          </div>
+
+        <img class="game-cover" src="images/projects/lovers-dimension/gamecover.png" alt="Lovers' Dimension game cover">
+
+        <div class="game-shots">
+          <a href="images/projects/lovers-dimension/screenshot1.png" target="_blank" rel="noopener">
+            <img src="images/projects/lovers-dimension/screenshot1.png" alt="Lovers' Dimension gameplay screenshot 1" loading="lazy">
+          </a>
+          <a href="images/projects/lovers-dimension/screenshot2.png" target="_blank" rel="noopener">
+            <img src="images/projects/lovers-dimension/screenshot2.png" alt="Lovers' Dimension gameplay screenshot 2" loading="lazy">
+          </a>
+          <a href="images/projects/lovers-dimension/screenshot3.png" target="_blank" rel="noopener">
+            <img src="images/projects/lovers-dimension/screenshot3.png" alt="Lovers' Dimension gameplay screenshot 3" loading="lazy">
+          </a>
+          <a href="images/projects/lovers-dimension/screenshot4.png" target="_blank" rel="noopener">
+            <img src="images/projects/lovers-dimension/screenshot4.png" alt="Lovers' Dimension gameplay screenshot 4" loading="lazy">
+          </a>
         </div>
+
+        <iframe
+          class="game-frame"
+          src="https://www.youtube-nocookie.com/embed/u89BkPyakBk"
+          title="Lovers' Dimension gameplay video"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
       </div>
     </section>
 
@@ -89,7 +158,7 @@
       <div class="container">
         <article class="project-rich-content">
           <h2 id="lovers-information-title">Project information</h2>
-          <p class="project-content-placeholder">Project details have not been provided yet.</p>
+          <p>Lovers’ Dimension is a 2D co-op puzzle-platformer that was first developed during GAMEJAMPLUS 2026. After the game jam, Studio 21 decided to continue working on the project instead of leaving it as a prototype. The team is now improving the existing gameplay, working on new features, and developing the game further. Lovers’ Dimension is also part of the NecrooLearn Game Development Program and receives support from Gamepons Compass.</p>
         </article>
       </div>
     </section>
